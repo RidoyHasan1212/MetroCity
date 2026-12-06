@@ -13,6 +13,8 @@ public static class MetroCityBuild
         for (int i=0;i<args.Length-1;i++) if (args[i]=="-metroBuildType") type=args[i+1].ToUpperInvariant();
 
         Directory.CreateDirectory("build/Android");
+        if (!File.Exists("Assets/Scenes/MetroCity_Demo.unity"))
+            MetroCitySetup.CreateDemoScene();
         EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
         PlayerSettings.companyName = "Ridoy Hasan";
         PlayerSettings.productName = "Metro City";
