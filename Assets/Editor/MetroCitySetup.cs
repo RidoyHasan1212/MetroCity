@@ -3,12 +3,14 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.IO;
 
 public static class MetroCitySetup
 {
     [MenuItem("MetroCity/Create Demo Scene")]
     public static void CreateDemoScene()
     {
+        Directory.CreateDirectory("Assets/Scenes");
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
         RenderSettings.ambientLight = new Color(.48f, .52f, .58f);
         var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
