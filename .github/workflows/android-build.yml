@@ -1,0 +1,31 @@
+name: Metro City Android Build
+on:
+  workflow_dispatch:
+    inputs:
+      buildType:
+        description: APK for phone testing (AAB is for later release)
+        required: true
+        default: APK
+        type: choice
+        options: [APK, AAB]
+jobs:
+  build:
+    name: Build Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          unityVersion: 2022.3.62f1
+          buildsPath: build
+          buildMethod: MetroCityBuild.Build
+          customParameters: -metroBuildType ${{ inputs.buildType }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MetroCity-${{ inputs.buildType }}
+          path: build/Android
